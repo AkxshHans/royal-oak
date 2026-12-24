@@ -24,9 +24,7 @@ nav a:hover{color:var(--deep)}
 #burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer}
 #burger i{display:block;width:28px;height:3px;background:var(--deep);margin:5px auto;border-radius:2px}
 .hero{background:linear-gradient(#fff 55%,#e9f1f8)}
-.pin{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#fff 55%,#e9f1f8);overflow:hidden}
-.anim .hero{height:240vh}
-.anim .pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:500px}
+.pin{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .copy{text-align:center;padding:clamp(24px,5vh,64px) 20px 20px;margin:auto 0}
 .kicker,.eyebrow,.label{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;color:var(--deep);margin-bottom:12px}
 h1{font-size:clamp(2.5rem,min(7vw,11vh),5.6rem)}
@@ -35,7 +33,10 @@ h1 em{font-style:normal;color:var(--blue);white-space:nowrap}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .stage{padding-bottom:26px;position:relative}
 #truck{position:relative;z-index:1;width:min(1120px,94vw,150vh);margin:0 auto;will-change:transform}
-.anim #truck{transform:translate3d(-48%,0,0)}
+.anim #truck{animation:drive 11s linear -4s infinite}
+.anim .wheel{animation:spin var(--spin,.9s) linear infinite}
+@keyframes drive{from{transform:translate3d(calc(-50vw - 50% - 10px),0,0)}to{transform:translate3d(calc(50vw + 50% + 10px),0,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 #truck::before{content:"";position:absolute;left:0;right:0;bottom:-3%;height:9%;background:radial-gradient(50% 50%,rgba(10,20,35,.38),transparent 100%);z-index:-1}
 #truck .body{width:100%}
 .wheel{position:absolute;width:4.0604%;aspect-ratio:1;will-change:transform}
@@ -85,7 +86,11 @@ i{font-style:normal}
 .facts i,.pillars i{flex:none;width:52px;height:52px;border-radius:10px;background:#e3f2ff;display:grid;place-items:center}
 .facts svg,.pillars svg{width:26px;height:26px;fill:none;stroke:var(--deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .why{display:grid;grid-template-columns:1fr 1fr}
-.cab{min-height:560px;background:linear-gradient(transparent calc(100% - 72px),#1b222b calc(100% - 72px)),url(img/truck.png) right 16px bottom 62px/auto 440px no-repeat,linear-gradient(160deg,#0667c6,#0090fd 45%,#bfe1ff)}
+.cab{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8%;min-height:460px;padding:40px 24px 90px;background:linear-gradient(160deg,#0667c6,#0090fd 45%,#cfe8ff)}
+.clogo{width:min(360px,80%);background:#fff;border-radius:14px;padding:20px 26px;box-shadow:0 14px 34px rgba(5,30,60,.25)}
+.ctruck{position:relative;z-index:1;width:100%;margin-top:40px}
+.cab .road{height:90px}
+.cab .road::after{top:30px}
 .whytext{padding:clamp(48px,6vw,88px) clamp(24px,5vw,72px)}
 .bar{display:block;width:100px;height:6px;border-radius:3px;background:var(--blue);margin-bottom:28px}
 .whytext h2{margin-bottom:16px}
@@ -162,5 +167,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
  .dark .pic{height:140px}
 }
 @media(max-width:360px){.btn.quote{display:none}#burger{margin-left:auto}}
-@media(max-width:900px){.cab{min-height:340px;background-size:auto,auto 250px,auto;background-position:0 0,right 8px bottom 62px,0 0}.map text{font-size:36px}}
+.trailer{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;align-items:center;text-align:center}
+.trailer .wrap{width:100%;padding-top:44px;padding-bottom:44px}
+.trailer h2{margin-bottom:22px}
+.trailer .rig{width:min(1100px,100%,125vh);margin:0 auto;border-bottom:4px solid #6f7f91}
+.trailer ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.trailer ul li{border:1px solid #e1e9f1;border-radius:10px;padding:14px 16px;background:#fff}
+.trailer ul li::before{content:none}
+.light{background:var(--tint)}
+.dark.trailer .rig{filter:drop-shadow(0 0 22px rgba(120,180,255,.22))}
+.dark.trailer ul li{background:#141d28;border-color:#27364a}
+@media(max-width:760px){.trailer ul{grid-template-columns:1fr;gap:10px;margin-top:22px}.trailer .rig{width:calc(100% + 24px);max-width:none;margin:0 -12px}.cab{min-height:380px}}
+@media(max-width:900px){.map text{font-size:36px}}
 @media(max-width:760px){.map text{font-size:46px}.map .dot{r:11px}.map .halo{r:24px}}
+@media(max-width:760px){.btn.quote{display:none}.btn.call{display:inline-block;margin-left:auto;padding:7px 16px;font-size:.85rem}#burger{margin-left:0}}
