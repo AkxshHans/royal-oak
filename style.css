@@ -196,3 +196,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
  .dark .trailer ul li{padding:1px 10px;font-size:.7rem}
  .trailer ul{gap:5px}
 }
+@media(min-width:861px){.trailer{gap:72px;padding:14px 0}.trailer p{margin-bottom:0}}
+@media(max-width:860px){.trailer{gap:24px}.trailer p{margin-bottom:0}}
+@media(min-width:861px) and (max-height:760px){.trailer{padding:9px 0}}
+@media(min-width:861px){.trailer{padding:28px 0}.trailer .rig{max-height:calc((100vh - 375px)/3);max-height:calc((100svh - 375px)/3)}}
+@media(min-width:861px) and (max-height:760px){.trailer{padding:15px 0}.trailer .rig{max-height:calc((100vh - 240px)/3);max-height:calc((100svh - 240px)/3)}}
+@media(max-width:860px){.trailer{padding:44px 0}}
